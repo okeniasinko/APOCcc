@@ -1,0 +1,3 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), 'play'), T = { '.html': 'text/html', '.js': 'text/javascript' };
+http.createServer((q, s) => { const n = path.basename(q.url.split('?')[0]) || 'index.html', f = path.join(R, n); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); fs.createReadStream(f).pipe(s); }).listen(5188, '127.0.0.1');

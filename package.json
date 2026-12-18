@@ -1,0 +1,21 @@
+{
+  "name": "apoc-scavengers-digital",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node serve.mjs",
+    "online": "node build.mjs && npx --yes wrangler@4.173.1 dev --port 8787",
+    "test": "node sim.mjs 40",
+    "deploy": "node build.mjs && npx --yes wrangler@4.173.1 deploy"
+  },
+  "dependencies": {
+    "@fontsource/averia-sans-libre": "^5.3.1",
+    "@fontsource/londrina-solid": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,10 @@
+# made by "npm install" and "npm run build"
+node_modules/
+play/
+# local leftovers and secrets, never share these
+.wrangler/
+shots/
+.env*
+.dev.vars*
+*.log
+.claude/settings.local.json

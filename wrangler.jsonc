@@ -1,0 +1,11 @@
+{
+  // Public website for the game (play/) plus the online rooms (server/worker.js).
+  "name": "apoc-scavengers",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./play", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "workers_dev": true,
+  "preview_urls": false
+}
